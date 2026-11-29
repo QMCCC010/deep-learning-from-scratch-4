@@ -38,10 +38,12 @@ def policy_eval(pi, V, env, gamma, threshold=0.001):
             break
     return V
 
-env = MyGridWorld()
-V = defaultdict(lambda: 0)
-pi = defaultdict(lambda: {0: 0.25, 1: 0.25, 2: 0.25, 3: 0.25})
-gamma = 0.9
+if __name__ == '__main__':
 
-V = policy_eval(pi, V, env, gamma)
-env.render_v(V, pi)
+    env = MyGridWorld()
+    V = defaultdict(lambda: 0)
+    pi = defaultdict(lambda: {0: 0.25, 1: 0.25, 2: 0.25, 3: 0.25})
+    gamma = 0.9
+
+    V = policy_eval(pi, V, env, gamma)
+    env.render_v(V, pi)
